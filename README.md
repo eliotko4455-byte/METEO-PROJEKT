@@ -17,7 +17,7 @@ Vlastný projekt meteostanice postavenej na **Raspberry Pi**, so 7-palcovým dot
 ### 1. Hlavná meteorologická obrazovka
 
 - Aktuálna vnútorná a vonkajšia **teplota, vlhkosť a tlak**.
-- Dátum, čas a aktuálny stav počasia s **animovanými ikonami**.
+- Dátum, čas a aktuálny stav počasia. **Ikony počasia sú na všetkých obrazovkách statické** a menia sa podľa aktuálnych údajov o počasí alebo predpovede.
 - Predpoveď na najbližších **5 hodín**, predpoveď na zajtra a samostatná **7-dňová predpoveď**.
 - Graf vývoja teploty v priebehu dňa a samostatná obrazovka grafu s časovou osou.
 - Pocitová teplota, vietor, zrážky a UV index podľa dostupných meteorologických údajov.
@@ -31,7 +31,7 @@ Vlastný projekt meteostanice postavenej na **Raspberry Pi**, so 7-palcovým dot
 
 - Veľký analógový ciferník s aktualizáciou ručičiek.
 - Aktuálny dátum, vnútorná a vonkajšia teplota a vlhkosť, atmosférický tlak a jeho 3-hodinový trend podľa dostupnej predpovede.
-- Aktuálne počasie s animovanou ikonou a dennými minimami a maximami teploty; bez zobrazenia viacdňovej predpovede alebo radarovej mapy na ciferníku.
+- Aktuálne počasie so statickou ikonou a dennými minimami a maximami teploty; bez zobrazenia viacdňovej predpovede alebo radarovej mapy na ciferníku.
 - Indikácia sily domácej **5 GHz Wi-Fi** a spojenia s vonkajším modulom.
 - Ukazovatele **jasu displeja** a **teploty procesora Raspberry Pi**.
 - Dotykom na obrazovku hodín sa zobrazí hlavná meteorologická obrazovka; dotykom na voľnú plochu hlavnej obrazovky sa obnovia hodiny.
