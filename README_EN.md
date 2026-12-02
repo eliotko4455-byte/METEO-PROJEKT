@@ -17,7 +17,7 @@ A custom weather station built on a **Raspberry Pi**, featuring a 7-inch touchsc
 ### 1. Main Weather Screen
 
 - Current indoor and outdoor **temperature, humidity and atmospheric pressure**.
-- Date, time and current weather conditions with **animated icons**.
+- Date, time and current weather conditions. **Weather icons are static on every screen** and change to reflect updated observations or forecasts.
 - A forecast for the next **5 hours**, tomorrow's forecast and a separate **7-day forecast**.
 - A daily temperature trend chart and a dedicated graph screen with a time axis.
 - Feels-like temperature, wind, precipitation and UV index when available from the weather data source.
@@ -31,7 +31,7 @@ A custom weather station built on a **Raspberry Pi**, featuring a 7-inch touchsc
 
 - Large analog clock face with updating hands.
 - Current date, indoor and outdoor temperature and humidity, atmospheric pressure and its 3-hour trend according to the available forecast.
-- Current weather with an animated icon and daily minimum/maximum temperatures, without displaying the multi-day forecast or radar map on the clock face.
+- Current weather with a static icon and daily minimum/maximum temperatures, without displaying the multi-day forecast or radar map on the clock face.
 - Signal indicators for the home **5 GHz Wi-Fi** network and the outdoor sensor module.
 - Indicators for **display brightness** and **Raspberry Pi CPU temperature**.
 - Touching the clock screen opens the main weather screen; touching an unused area of the main screen returns to the clock.
