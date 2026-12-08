@@ -2,7 +2,7 @@
 
 **🇸🇰 Slovensky (SK)** | [🇬🇧 English (EN)](README_EN.md)
 
-Vlastný projekt meteostanice postavenej na **Raspberry Pi**, so 7-palcovým dotykovým displejom a samostatným vonkajším meracím modulom. Grafické používateľské rozhranie s rozlíšením **800 × 480 px** vychádza z aktuálnej verzie **METEO234**.
+Vlastný projekt meteostanice postavenej na **Raspberry Pi**, so 7-palcovým dotykovým displejom a samostatným vonkajším meracím modulom. Aktuálna verzia **METEO246** používa grafické rozhranie **800 × 480 px**, čitateľné statické ikony počasia a upravené informačné panely na obrazovke hodín.
 
 ## Hardvér
 
@@ -33,7 +33,9 @@ Vlastný projekt meteostanice postavenej na **Raspberry Pi**, so 7-palcovým dot
 - Aktuálny dátum, vnútorná a vonkajšia teplota a vlhkosť, atmosférický tlak a jeho 3-hodinový trend podľa dostupnej predpovede.
 - Aktuálne počasie so statickou ikonou a dennými minimami a maximami teploty; bez zobrazenia viacdňovej predpovede alebo radarovej mapy na ciferníku.
 - Indikácia sily domácej **5 GHz Wi-Fi** a spojenia s vonkajším modulom.
-- Ukazovatele **jasu displeja** a **teploty procesora Raspberry Pi**.
+- Ukazovatele **jasu displeja**, **teploty procesora Raspberry Pi** a jeho aktuálnej **frekvencie v MHz**.
+- Panel **Foreca** s pocitovou teplotou, nárazmi vetra a krátkodobou predpoveďou začiatku a intenzity zrážok do 60 minút, ak služba poskytuje minútové údaje pre danú lokalitu. Pri nedostupných alebo starých údajoch sa zobrazí `--`.
+- Upravené rozloženie spodných panelov CPU, jasu, Foreca a Wi-Fi. Pri štarte sa najprv zobrazia hodiny, ďalšie údaje sa dopĺňajú následne.
 - Dotykom na obrazovku hodín sa zobrazí hlavná meteorologická obrazovka; dotykom na voľnú plochu hlavnej obrazovky sa obnovia hodiny.
 
 ### 3. SETUP – nastavenia meteostanice
@@ -50,16 +52,26 @@ Vlastný projekt meteostanice postavenej na **Raspberry Pi**, so 7-palcovým dot
 ## Radar a ďalšie funkcie
 
 - **SHMÚ radar ZMAX:** celoobrazovkový radar so skutočnými **5-minútovými radarovými meraniami**, animáciou, časovým posuvom a históriou približne **50 minút**.
-- **METEO234:** mimo radarovej obrazovky sa pre zistenie zrážok v okolí stanice spracúva iba najnovšie meranie SHMÚ a malá oblasť okolo stanice. Celá radarová história a mapové vrstvy sa načítajú až po otvorení radaru.
+- **Radarová história na pozadí:** približne každé 4 minúty sa dopĺňa dostupná 50-minútová história SHMÚ aj pri zobrazení hodín alebo inej obrazovky. Už uložené snímky sa nesťahujú znova; skrytá radarová obrazovka sa nevykresľuje.
 - Stav **„ZRÁŽKY V OKOLÍ“** vychádza zo skutočného radarového merania; pri nedostupných alebo starých dátach sa zobrazí upozornenie.
 - **Mapa:** mapové podklady **OpenStreetMap**.
 - Bezdrôtový zber údajov z vonkajšieho modulu s kontrolou aktuálnosti meraní.
 - Možnosť vzdialeného zobrazenia a ovládania cez mobilný telefón.
-- **Úspornejšia prevádzka METEO234:** pri prekrytí hlavnej obrazovky oknom SETUP sa obmedzuje zbytočné prekresľovanie; po zatvorení sa zobrazenie aktualizuje. Kontrola internetového pripojenia uprednostňuje skutočne prijaté meteorologické údaje pred pomocnými testmi.
+- **Úspornejšia prevádzka:** pri prekrytí hlavnej obrazovky oknom SETUP sa obmedzuje zbytočné prekresľovanie; po zatvorení sa zobrazenie aktualizuje. Kontrola internetového pripojenia uprednostňuje skutočne prijaté meteorologické údaje pred pomocnými testmi. Statické ikony počasia nepotrebujú pravidelné animačné prekresľovanie.
+
+## Inštalácia
+
+Pripravený zaheslovaný balík **METEO246** obsahuje aktuálny program, inštalátor a pomocné skripty pre Raspberry Pi, pôvodný firmvér ESP32-C6 a návod **POSTUP_INSTALACIE.txt**. Inštalačný skript aj spúšťanie používajú verziu 246; poloha, IP vonkajšieho modulu a MAC Wi-Fi sa načítavajú z osobnej konfigurácie.
+
+Vydanie **Ver246 je zatiaľ návrh**. Verejne zverejnené balíky nájdeš v [Releases](https://github.com/eliotko4455-byte/METEO-PROJEKT/releases). Pre novú stanicu použi postup novej inštalácie; na existujúcej stanici postup aktualizácie, ktorý zachová nastavenia a starú verziu.
+
+Funkcie Foreca vyžadujú vlastný API kľúč v súbore `~/.foreca_api_key` s oprávneniami `0600`; kľúč nie je súčasťou balíka. Pri nedostupnosti služby zostávajú náhradné zdroje údajov. Balík nie je offline obraz SD karty: príprava OS, závislosti a meteorologické služby potrebujú internet.
+
+Pri zostavení prešlo 7 kontrol skriptov, konfigurácie, zálohovania a obnovy. Šifrovaný archív bol úplne rozbalený a jeho súbory overené kontrolnými súčtami. Úplná inštalácia a funkcie na cieľovom Raspberry Pi, displeji a senzoroch sa musia overiť na zariadení.
 
 ## Fotografie skutočných obrazoviek
 
-Snímky pochádzajú priamo z bežiacej meteostanice. Makro **PUBLIC FOTO** ich môže aktualizovať pod rovnakými názvami bez zmeny tejto dokumentácie.
+Snímky pochádzajú priamo z bežiacej meteostanice; uložené fotografie nemusia zachytávať všetky úpravy najnovšej verzie. Makro **PUBLIC FOTO** ich môže aktualizovať pod rovnakými názvami bez zmeny tejto dokumentácie.
 
 <!-- METEO PUBLIC FOTO START -->
 
